@@ -5,6 +5,13 @@ API for notes on Postgres. Made from
 [`rust-app-template`](https://github.com/homelab-selfuryon/rust-app-template); delivered by the
 platform as described in `meta/delivery.md` (signed image and manifests, gitops PR, Argo CD).
 
+Its whole deployment is [`deploy/deploy.cue`](deploy/deploy.cue):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/deploy-cue-dark.png">
+  <img alt="notes-api's deploy.cue (name, team, port, size, public, a Postgres database, allowFrom notes-stats) renders per environment a Deployment and Service, an HTTPRoute with DNS, a CiliumNetworkPolicy, a CloudNativePG Cluster and OpenBao secrets as files; CI signs it and pins it by digest." src="https://raw.githubusercontent.com/homelab-selfuryon/meta/main/diagrams/deploy-cue-light.png">
+</picture>
+
 | Method and path                | Auth      |                                                                                                                         |
 | ------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `GET /healthz`                 | none      | liveness                                                                                                                |
