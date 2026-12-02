@@ -1,5 +1,5 @@
 //! Non-secret configuration, from environment variables. The platform sets
-//! `PORT`, `APP_ENV`, `APP_VERSION` and, for apps with callers,
+//! `PORT`, `APP_ENV`, `APP_VERSION`, `METRICS_PORT` (with `metrics: true`) and, for apps with callers,
 //! `AUTH_AUDIENCE` and `AUTH_ALLOWED_SUBJECTS`; anything else comes from
 //! `env:` in `deploy/deploy.cue`.
 
@@ -17,6 +17,8 @@ pub const DEFAULT_KUBE_CA_FILE: &str = "/var/run/secrets/kube-api/ca.crt";
 #[derive(Debug, Clone)]
 pub struct Config {
     pub port: u16,
+    /// Port of the `/metrics` listener; `None` without `metrics: true`.
+    pub metrics_port: Option<u16>,
     pub app_env: String,
     pub app_version: String,
     /// How long to keep serving after SIGTERM with `/readyz` failing, so that
@@ -99,8 +101,14 @@ impl Config {
             }
         };
 
+        let metrics_port = match get("METRICS_PORT") {
+            Some(v) => Some(v.parse().with_context(|| format!("METRICS_PORT={v:?}"))?),
+            None => None,
+        };
+
         Ok(Self {
             port,
+            metrics_port,
             app_env: get("APP_ENV").unwrap_or_else(|| "local".to_owned()),
             app_version: get("APP_VERSION").unwrap_or_else(|| "dev".to_owned()),
             shutdown_delay: secs("SHUTDOWN_DELAY_SECS", 2)?,
