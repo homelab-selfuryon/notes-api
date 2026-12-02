@@ -8,6 +8,8 @@ app.#App & {
 	port:   8080
 	size:   "small"
 	public: true
+	// /metrics on METRICS_PORT, scraped by VictoriaMetrics (src/metrics.rs).
+	metrics: true
 	// CloudNativePG: the connection string is the file /var/run/secrets/db/uri.
 	database: postgres: {}
 	env: LOG_LEVEL:     "info"
