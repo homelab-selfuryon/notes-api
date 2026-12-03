@@ -4,6 +4,7 @@ use axum::{
     Json, Router,
     extract::{Path, Query, State, rejection::JsonRejection},
     http::StatusCode,
+    middleware,
     response::{IntoResponse, Response},
     routing::get,
 };
@@ -33,6 +34,7 @@ pub fn router(state: AppState) -> Router {
         .route("/v1/notes/count", get(count))
         .route("/v1/notes/{id}", get(read).put(replace).delete(remove))
         .layer(axum::extract::DefaultBodyLimit::max(MAX_BODY_BYTES))
+        .route_layer(middleware::from_fn(crate::metrics::track))
         .layer(TraceLayer::new_for_http())
         .layer(TimeoutLayer::with_status_code(
             StatusCode::REQUEST_TIMEOUT,

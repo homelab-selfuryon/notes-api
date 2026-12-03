@@ -40,6 +40,7 @@ Set by the platform from `deploy/deploy.cue`:
 | Setting                                          | From                                                    |
 | ------------------------------------------------ | ------------------------------------------------------- |
 | `PORT`, `APP_ENV`, `APP_VERSION`                 | always                                                  |
+| `METRICS_PORT`                                   | `metrics`                                               |
 | `AUTH_AUDIENCE` (`notes-api`)                    | `network.allowFrom`                                     |
 | `AUTH_ALLOWED_SUBJECTS`                          | `network.allowFrom`                                     |
 | file `/var/run/secrets/db/uri`                   | `database`: the CloudNativePG `notes-api-db-app` Secret |
