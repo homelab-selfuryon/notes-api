@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/homelab-selfuryon/notes-api/compare/v0.2.2...v0.2.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** github-workflows v1.2.1 ([#53](https://github.com/homelab-selfuryon/notes-api/issues/53)) ([8741e08](https://github.com/homelab-selfuryon/notes-api/commit/8741e088e84c203c82534bd5a33f4530e9ce9d23))
+
 ## [0.2.2](https://github.com/homelab-selfuryon/notes-api/compare/v0.2.1...v0.2.2) (2026-12-03)
 
 
