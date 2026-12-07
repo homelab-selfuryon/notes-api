@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/homelab-selfuryon/notes-api/compare/v0.2.3...v0.2.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** require serde_json 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650) ([#59](https://github.com/homelab-selfuryon/notes-api/issues/59)) ([f219f28](https://github.com/homelab-selfuryon/notes-api/commit/f219f280631169947bb804f98c3560d7a82b3728))
+
 ## [0.2.3](https://github.com/homelab-selfuryon/notes-api/compare/v0.2.2...v0.2.3) (2026-12-03)
 
 
